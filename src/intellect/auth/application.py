@@ -11,6 +11,7 @@ from intellect.doc.importing import DocumentImportService
 from intellect.knowledge.aliases import AliasService
 from intellect.knowledge.categories import CategoryService
 from intellect.knowledge.status import KnowledgeStatusService
+from intellect.knowledge.rollback import KnowledgeRollbackService
 from intellect.search.fts import FtsSearchService
 
 
@@ -46,6 +47,14 @@ class AuthorizedApplication:
                 return DocumentImportService(self.connection).register(**payload)
             if action == "knowledge.read":
                 return self._read_knowledge(**payload)
+            if action == "knowledge.rollback":
+                operation = payload.pop("operation", None)
+                service = KnowledgeRollbackService(self.connection)
+                if operation == "preview":
+                    return service.preview(**payload)
+                if operation == "commit":
+                    payload["operator"] = str(actor.id)
+                    return service.commit(**payload)
             if action == "knowledge.write" and payload.pop("operation", None) == "set_status":
                 payload["operator"] = str(actor.id)
                 return KnowledgeStatusService(self.connection).set_status(**payload)

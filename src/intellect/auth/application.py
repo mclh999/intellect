@@ -10,6 +10,7 @@ from intellect.core.errors import IntellectError
 from intellect.doc.importing import DocumentImportService
 from intellect.knowledge.aliases import AliasService
 from intellect.knowledge.categories import CategoryService
+from intellect.knowledge.status import KnowledgeStatusService
 from intellect.search.fts import FtsSearchService
 
 
@@ -45,6 +46,9 @@ class AuthorizedApplication:
                 return DocumentImportService(self.connection).register(**payload)
             if action == "knowledge.read":
                 return self._read_knowledge(**payload)
+            if action == "knowledge.write" and payload.pop("operation", None) == "set_status":
+                payload["operator"] = str(actor.id)
+                return KnowledgeStatusService(self.connection).set_status(**payload)
             if action.startswith("category."):
                 method = action.split(".", 1)[1]
                 if method in {"rename", "move", "set_status", "delete"}:

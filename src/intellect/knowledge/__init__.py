@@ -3,7 +3,11 @@
 from intellect.knowledge._common import KnowledgeManagementError
 from intellect.knowledge.aliases import Alias, AliasService
 from intellect.knowledge.categories import Category, CategorySeed, CategoryService
-
 from intellect.knowledge.history import KnowledgeHistory, KnowledgeHistoryService, KnowledgeVersion, VersionComparison
+from intellect.knowledge.status import KnowledgeState, KnowledgeStatusService
 
-__all__ = ["Alias", "AliasService", "Category", "CategorySeed", "CategoryService", "KnowledgeManagementError", "KnowledgeHistory", "KnowledgeHistoryService", "KnowledgeVersion", "VersionComparison"]
+__all__ = [
+    "Alias", "AliasService", "Category", "CategorySeed", "CategoryService", "KnowledgeManagementError",
+    "KnowledgeHistory", "KnowledgeHistoryService", "KnowledgeVersion", "VersionComparison",
+    "KnowledgeState", "KnowledgeStatusService",
+]

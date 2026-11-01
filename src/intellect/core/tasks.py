@@ -8,6 +8,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from uuid import uuid4
 
+from intellect.core import error_codes, error_messages
 from intellect.core.errors import TaskExecutionError
 
 
@@ -29,7 +30,7 @@ class TaskRecord:
 
 
 class TaskOwnershipError(TaskExecutionError):
-    code = "TASK_OWNERSHIP_LOST"
+    code = error_codes.TASK_OWNERSHIP_LOST
 
 
 @dataclass(frozen=True)
@@ -44,7 +45,7 @@ class TaskLease:
         _integer(self.task_type, "task_type")
         _integer(self.retry_count, "retry_count")
         if self.task_type not in (0, 1):
-            raise TaskExecutionError("未知任务类型")
+            raise TaskExecutionError(error_messages.UNKNOWN_TASK_TYPE)
 
     def check(self, connection: sqlite3.Connection, task_id: int, task_type: int) -> None:
         """必须在实际提交事务内调用；retry_count 随每次失败单调增长。"""
@@ -192,7 +193,7 @@ class TaskStateService(TaskQueryService):
         """执行 `claim` 对应的功能并返回处理结果。 参数包括：`task_type`、`task_id`。"""
         _integer(task_type, "task_type")
         if task_type not in (0, 1):
-            raise TaskExecutionError("未知任务类型")
+            raise TaskExecutionError(error_messages.UNKNOWN_TASK_TYPE)
         if task_id is not None:
             _integer(task_id, "id", 1)
         with _write_transaction(self.connection):

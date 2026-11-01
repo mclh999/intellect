@@ -9,6 +9,7 @@ import sqlite3
 import sys
 
 from intellect.auth.application import AuthorizedApplication
+from intellect.core import error_codes
 from intellect.core.errors import IntellectError
 from intellect.db import connect_database
 
@@ -71,7 +72,7 @@ def run(argv: list[str]) -> int:
             finally:
                 application.auth.logout(token)
     except (IntellectError, sqlite3.Error, EOFError) as exc:
-        code = exc.code if isinstance(exc, IntellectError) else "COMMAND_FAILED"
+        code = exc.code if isinstance(exc, IntellectError) else error_codes.COMMAND_FAILED
         print(f"{code}: {exc}", file=sys.stderr)
         return 1
     return 0

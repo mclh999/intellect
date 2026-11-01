@@ -9,13 +9,14 @@ from dataclasses import dataclass
 from html.parser import HTMLParser
 from importlib.metadata import version
 
+from intellect.core import error_codes
 from intellect.core.config import get_settings
 from intellect.core.errors import IntellectError
 from intellect.doc.hashing import document_hash, file_hash
 
 
 class DocumentParseError(IntellectError):
-    code = "DOCUMENT_PARSE_FAILED"
+    code = error_codes.DOCUMENT_PARSE_FAILED
 
 
 @dataclass(frozen=True)

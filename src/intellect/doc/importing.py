@@ -6,6 +6,7 @@ import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
 
+from intellect.core import error_codes, error_messages
 from intellect.core.config import ChunkConfig
 from intellect.core.errors import IntellectError
 from intellect.doc.batches import ImportBatch, _atomic
@@ -14,11 +15,11 @@ from intellect.doc.processing import DocumentProcessingService, _read_archive, a
 
 
 class DocumentImportError(IntellectError):
-    code = "DOCUMENT_IMPORT_FAILED"
+    code = error_codes.DOCUMENT_IMPORT_FAILED
 
 
 class DuplicateDocumentError(DocumentImportError):
-    code = "DUPLICATE_DOCUMENT"
+    code = error_codes.DUPLICATE_DOCUMENT
 
 
 @dataclass(frozen=True)
@@ -57,7 +58,7 @@ class DocumentImportService:
         options = default_options(kind)
         if parser_options is not None:
             if not isinstance(parser_options, dict):
-                raise DocumentImportError("解析器参数必须为对象")
+                raise DocumentImportError(error_messages.PARSER_PARAMS_MUST_BE_OBJECT)
             options.update(parser_options)
         validate_options(kind, options)
         # 解析先完成，再进入去重/登记事务，避免解析期间占用数据库写锁。

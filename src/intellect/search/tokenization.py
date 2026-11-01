@@ -14,12 +14,13 @@ from pathlib import Path
 
 import jieba
 
+from intellect.core import error_codes
 from intellect.core.config import TokenizationConfig, get_settings
 from intellect.core.errors import IntellectError
 
 
 class TokenizationError(IntellectError):
-    code = "TOKENIZATION_FAILED"
+    code = error_codes.TOKENIZATION_FAILED
 
 
 @dataclass(frozen=True)

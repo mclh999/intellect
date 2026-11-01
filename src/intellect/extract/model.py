@@ -10,11 +10,12 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import Runnable
 from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 
+from intellect.core import error_codes
 from intellect.core.errors import IntellectError
 
 
 class ExtractionError(IntellectError):
-    code = "EXTRACTION_FAILED"
+    code = error_codes.EXTRACTION_FAILED
 
 
 class KnowledgeDraft(BaseModel):

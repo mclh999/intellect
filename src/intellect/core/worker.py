@@ -7,6 +7,7 @@ import sqlite3
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
+from intellect.core import error_messages
 from intellect.core.errors import TaskExecutionError, build_error_info
 from intellect.core.tasks import (
     DatabaseTaskErrorRecorder, TaskLease, TaskOwnershipError, TaskRecord, TaskStateService, task_transaction,
@@ -69,7 +70,7 @@ class TaskWorker:
         if self.connection.in_transaction:
             raise TaskExecutionError("worker 不能在外层事务内轮询或执行模型")
         if type(task_type) is not int or task_type not in (0, 1):
-            raise TaskExecutionError("未知任务类型")
+            raise TaskExecutionError(error_messages.UNKNOWN_TASK_TYPE)
         if task_type not in self.handlers:
             return None
         lease = self.states.claim(task_type)

@@ -7,11 +7,12 @@ import sqlite3
 from contextlib import contextmanager
 from uuid import uuid4
 
+from intellect.core import error_codes
 from intellect.core.errors import IntellectError
 
 
 class KnowledgeManagementError(IntellectError):
-    code = "KNOWLEDGE_MANAGEMENT_FAILED"
+    code = error_codes.KNOWLEDGE_MANAGEMENT_FAILED
 
 
 @contextmanager

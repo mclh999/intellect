@@ -10,6 +10,7 @@ from importlib.resources import files
 
 import jieba
 
+from intellect.core import error_codes
 from intellect.core.errors import IntellectError
 
 _PROTOCOL = {
@@ -23,7 +24,7 @@ _PROTOCOL = {
 
 
 class KnowledgeHashError(IntellectError):
-    code = "KNOWLEDGE_HASH_FAILED"
+    code = error_codes.KNOWLEDGE_HASH_FAILED
 
 
 class _HashTokenizer(jieba.Tokenizer):

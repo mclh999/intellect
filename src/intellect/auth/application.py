@@ -5,6 +5,7 @@ import time
 
 from intellect.auth.passwords import hash_password
 from intellect.auth.service import AuthService, User, UserManagementError, next_user_id
+from intellect.core import error_codes
 from intellect.core.errors import IntellectError
 from intellect.doc.importing import DocumentImportService
 from intellect.knowledge.aliases import AliasService
@@ -15,7 +16,7 @@ from intellect.search.fts import FtsSearchService
 class OperationUnavailableError(IntellectError):
     """已规划的业务操作尚未实现。"""
 
-    code = "OPERATION_UNAVAILABLE"
+    code = error_codes.OPERATION_UNAVAILABLE
 
 
 class AuthorizedApplication:

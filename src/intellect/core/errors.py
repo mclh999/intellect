@@ -17,6 +17,8 @@ import json
 import traceback
 from typing import Any, Protocol, runtime_checkable
 
+from intellect.core import error_codes
+
 # 序列化进 error_info 的 traceback 最大行数；超出保留尾部（最内层帧与异常行，
 # 即根因端），避免 TEXT 列被深递归堆栈撑爆。
 TRACEBACK_MAX_LINES = 30
@@ -25,7 +27,7 @@ TRACEBACK_MAX_LINES = 30
 class IntellectError(Exception):
     """业务异常基类：稳定错误码 + 结构化上下文。"""
 
-    code: str = "INTELLECT_ERROR"
+    code: str = error_codes.INTELLECT_ERROR
 
     def __init__(self, message: str, *, context: dict[str, Any] | None = None):
         """实现 `__init__` 生命周期钩子，初始化或维护对象状态。 参数包括：`message`、`context`。"""
@@ -37,7 +39,7 @@ class IntellectError(Exception):
 class TaskExecutionError(IntellectError):
     """任务执行失败（task_process 0 文档导入 / 1 索引同步 通用）。"""
 
-    code = "TASK_EXECUTION_FAILED"
+    code = error_codes.TASK_EXECUTION_FAILED
 
     def __init__(
         self,

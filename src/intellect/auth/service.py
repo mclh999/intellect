@@ -6,6 +6,7 @@ import sqlite3
 import time
 
 from intellect.auth.passwords import hash_password, verify_password
+from intellect.core import error_codes, error_messages
 from intellect.core.config import get_settings
 from intellect.core.errors import IntellectError
 
@@ -24,19 +25,19 @@ ADMIN_ACTIONS = frozenset({
 class AuthenticationError(IntellectError):
     """凭据错误或会话无效。"""
 
-    code = "AUTHENTICATION_FAILED"
+    code = error_codes.AUTHENTICATION_FAILED
 
 
 class PermissionDeniedError(IntellectError):
     """当前角色无权执行指定操作。"""
 
-    code = "PERMISSION_DENIED"
+    code = error_codes.PERMISSION_DENIED
 
 
 class UserManagementError(IntellectError):
     """用户输入、唯一约束或 ID 分配失败。"""
 
-    code = "USER_MANAGEMENT_FAILED"
+    code = error_codes.USER_MANAGEMENT_FAILED
 
 
 @dataclass(frozen=True)
@@ -66,13 +67,13 @@ class AuthService:
     def login(self, name: str, password: str) -> str:
         """验证登录名和密码并返回随机令牌；失败不区分账号是否存在。"""
         if not isinstance(name, str):
-            raise AuthenticationError("用户名或密码错误")
+            raise AuthenticationError(error_messages.INVALID_CREDENTIALS)
         row = self.connection.execute(
             'SELECT id, password FROM "user" WHERE name = ?', (name,),
         ).fetchone()
         valid = verify_password(password, row[1] if row else self._dummy_hash)
         if not valid or row is None:
-            raise AuthenticationError("用户名或密码错误")
+            raise AuthenticationError(error_messages.INVALID_CREDENTIALS)
         now = time.monotonic()
         self._sessions = {key: value for key, value in self._sessions.items() if value.expires_at > now}
         token = secrets.token_urlsafe(32)
@@ -89,13 +90,13 @@ class AuthService:
         if session is None or session.expires_at <= time.monotonic():
             if isinstance(token, str):
                 self._sessions.pop(token, None)
-            raise AuthenticationError("请先登录或重新登录")
+            raise AuthenticationError(error_messages.LOGIN_REQUIRED)
         row = self.connection.execute(
             'SELECT id, name, permissions, password FROM "user" WHERE id = ?', (session.user_id,),
         ).fetchone()
         if row is None or row[3] != session.password_hash:
             self._sessions.pop(token, None)
-            raise AuthenticationError("请先登录或重新登录")
+            raise AuthenticationError(error_messages.LOGIN_REQUIRED)
         return User(*row[:3])
 
     def require(self, token: str, action: str) -> User:

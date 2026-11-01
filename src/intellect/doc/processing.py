@@ -10,6 +10,7 @@ from urllib.request import url2pathname
 
 from pydantic import ValidationError
 
+from intellect.core import error_codes, error_messages
 from intellect.core.config import ChunkConfig
 from intellect.core.errors import IntellectError
 from intellect.core.tasks import TaskLease
@@ -21,7 +22,7 @@ from intellect.doc.splitting import SPLITTER_VERSION, split_document
 
 
 class DocumentProcessingError(IntellectError):
-    code = "DOCUMENT_PROCESSING_FAILED"
+    code = error_codes.DOCUMENT_PROCESSING_FAILED
 
 
 def archive_path(value: str) -> Path:
@@ -58,14 +59,14 @@ class DocumentProcessingService:
             "SELECT storage_url, source_type, file_hash, status FROM source_document WHERE id = ?", (document_id,)
         ).fetchone()
         if row is None or row[3] != 0:
-            raise DocumentProcessingError("文档不存在或已停用")
+            raise DocumentProcessingError(error_messages.DOCUMENT_UNAVAILABLE)
         path = archive_path(row[0])
         inferred = {".txt": "TXT", ".pdf": "PDF", ".docx": "DOCX", ".html": "WEB", ".htm": "WEB"}.get(path.suffix.lower())
         kind = source_type(row[1] or inferred)
         options = default_options(kind)
         if parser_options is not None:
             if not isinstance(parser_options, dict):
-                raise DocumentProcessingError("解析器参数必须为对象")
+                raise DocumentProcessingError(error_messages.PARSER_PARAMS_MUST_BE_OBJECT)
             options.update(parser_options)
         validate_options(kind, options)
         digest = file_hash(_read_archive(path))

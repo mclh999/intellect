@@ -10,6 +10,7 @@ from importlib.resources import files
 
 import jieba
 
+from intellect.core import error_codes
 from intellect.core.errors import IntellectError
 
 _EXPECTED = {
@@ -20,7 +21,7 @@ _EXPECTED = {
 
 
 class TokenCountError(IntellectError):
-    code = "TOKEN_COUNT_FAILED"
+    code = error_codes.TOKEN_COUNT_FAILED
 
 
 class _FixedTokenizer(jieba.Tokenizer):

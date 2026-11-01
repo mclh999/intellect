@@ -8,13 +8,14 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from uuid import uuid4
 
+from intellect.core import error_codes
 from intellect.core.config import FtsConfig, get_settings
 from intellect.core.errors import IntellectError
 from intellect.search.tokenization import TextTokenizer, get_tokenizer
 
 
 class FtsSearchError(IntellectError):
-    code = "FTS_SEARCH_FAILED"
+    code = error_codes.FTS_SEARCH_FAILED
 
 
 @dataclass(frozen=True)

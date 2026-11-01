@@ -7,6 +7,7 @@ import sqlite3
 from importlib.resources import files
 from pathlib import Path
 
+from intellect.core import error_codes
 from intellect.core.errors import IntellectError
 from intellect.db.connection import _database_path, _open_connection
 
@@ -16,7 +17,7 @@ logger = logging.getLogger(__name__)
 class DatabaseInitializationError(IntellectError):
     """新库初始化失败或目标库已有结构。"""
 
-    code = "DATABASE_INITIALIZATION_FAILED"
+    code = error_codes.DATABASE_INITIALIZATION_FAILED
 
 
 def _require_empty_database(connection: sqlite3.Connection) -> None:

@@ -7,11 +7,12 @@ import json
 from functools import lru_cache
 from importlib.resources import files
 
+from intellect.core import error_codes
 from intellect.core.errors import IntellectError
 
 
 class ChunkHashError(IntellectError):
-    code = "CHUNK_HASH_FAILED"
+    code = error_codes.CHUNK_HASH_FAILED
 
 
 @lru_cache(maxsize=1)
@@ -42,7 +43,7 @@ def chunk_hash(content: str) -> str:
 
 
 class DocumentHashError(IntellectError):
-    code = "DOCUMENT_HASH_FAILED"
+    code = error_codes.DOCUMENT_HASH_FAILED
 
 
 @lru_cache(maxsize=2)

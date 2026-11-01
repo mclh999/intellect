@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from uuid import uuid4
 
+from intellect.core import error_codes, error_messages
 from intellect.core.config import ChunkConfig, get_settings
 from intellect.core.errors import IntellectError
 from intellect.core.tasks import TaskLease
@@ -16,7 +17,7 @@ from intellect.doc.hashing import chunk_hash
 
 
 class DocumentBatchError(IntellectError):
-    code = "DOCUMENT_BATCH_FAILED"
+    code = error_codes.DOCUMENT_BATCH_FAILED
 
 
 def _integer(value: int, name: str, minimum: int = 0) -> None:
@@ -105,7 +106,7 @@ class DocumentBatchService:
             "SELECT chunk_batch, status FROM source_document WHERE id = ?", (document_id,),
         ).fetchone()
         if row is None or row[1] != 0:
-            raise DocumentBatchError("文档不存在或已停用", context={"source_document_id": document_id})
+            raise DocumentBatchError(error_messages.DOCUMENT_UNAVAILABLE, context={"source_document_id": document_id})
         return row
 
     def create(

@@ -1,0 +1,61 @@
+:root {
+  font: 100%/1.7 "Source Sans 3", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #192f34;
+  background: #f6f6f0;
+  --green: #174f47;
+  --muted: #506560;
+  --line: #c6d2ca;
+}
+* { box-sizing: border-box }
+body { margin: auto; width: min(88%, 69rem) }
+header, footer, .heading, .brand, .cta { display: flex; align-items: center; justify-content: space-between; gap: .75rem }
+header { padding: 1.35rem 0; border-bottom: 1px solid var(--line) }
+.brand { font: bold 1.7rem Georgia, serif; letter-spacing: -.04em }
+a { color: var(--green); font-weight: 600; text-decoration: none }
+a:hover { text-decoration: underline; text-underline-offset: .3em }
+:focus-visible { outline: 3px solid #ae571e; outline-offset: 4px }
+.intro { display: grid; grid-template-columns: 46% 54%; align-items: center; padding: clamp(3rem, 6vw, 5rem) 0 }
+.art { width: 100%; height: auto }
+p, h1, h2, h3, blockquote { margin: 0 }
+p { color: var(--muted) }
+.eyebrow { font-size: .86rem; font-weight: 600; letter-spacing: .12em; color: var(--green) }
+h1 { font-size: clamp(2rem, 4.6vw, 3.95rem); line-height: 1.25; letter-spacing: -.05em; margin: .32em 0 }
+h1 + p { font-size: 1.06rem; max-width: 26em; line-height: 1.9 }
+.cta { margin-top: 1.6rem; width: fit-content; background: var(--green); color: white; padding: .65rem 1.2rem; border-radius: .4rem; gap: 1.6rem }
+.cta:hover { background: #28695e; text-decoration: none }
+#demo { scroll-margin-top: 2rem; border-top: 1px solid var(--line); padding: 2.5rem 0 4rem }
+h2 { font-size: clamp(1.38rem, 3vw, 1.85rem); letter-spacing: -.04em }
+.heading p, footer { font-size: .875rem; color: var(--muted) }
+.hint { margin: .25rem 0 1.3rem }
+.reader { display: grid; grid-template-columns: 34% 1fr; background: #fffefa; border: 1px solid var(--line); border-radius: .85rem; overflow: hidden }
+.questions { display: flex; flex-direction: column; gap: .45rem; background: #e8eee7; padding: 1.5rem }
+button { font: inherit; font-weight: 500; cursor: pointer; text-align: left; padding: .85rem 1rem; background: transparent; color: var(--green); border: 0; border-radius: .4rem }
+button:hover { background: #d7e4da }
+button[aria-pressed=true] { background: var(--green); color: white }
+button[aria-pressed=true]::after { content: '→'; float: right }
+.answers { padding: 2rem 2.5rem; min-height: 19rem }
+h3 { font-size: 1.2rem; margin-bottom: .65rem }
+article p { color: #293f3b; line-height: 1.9 }
+details { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dashed var(--line) }
+summary { color: var(--green); font-size: .94rem; font-weight: 600; cursor: pointer }
+summary:hover { text-decoration: underline }
+blockquote { margin-top: .75rem; border-left: 3px solid #c79858; color: var(--muted); padding-left: 1rem; font-size: .94rem }
+footer { padding: 1.4rem 0; border-top: 1px solid var(--line) }
+@media (max-width: 62rem) {
+  .questions { padding: 1rem }
+  .answers { padding: 1.5rem }
+  .reader { grid-template-columns: 17rem 1fr }
+}
+@media (max-width: 48rem) {
+  .intro, .reader { grid-template-columns: 1fr }
+  .intro { padding: 2.2rem 0 1.5rem }
+  h1 { font-size: clamp(2rem, 9vw, 3rem) }
+  .art { max-width: 27rem; margin: 1rem auto 0 }
+  .heading { display: block }
+  .questions { gap: .15rem; padding: .75rem }
+  button { padding: .65rem .8rem }
+  .answers { padding: 1.25rem }
+  .brand { font-size: 1.4rem; gap: .45rem }
+  header a { font-size: .9rem }
+  #demo { padding: 1.6rem 0 2rem }
+}
